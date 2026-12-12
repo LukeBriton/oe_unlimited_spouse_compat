@@ -1,0 +1,273 @@
+﻿# Manual migration. Only empty realm law groups can reach an add effect.
+# No title laws, character relationships, or AI spouse limits are changed.
+oeus_fill_gender_group_effect = {
+    if = {
+        limit = {
+            NOT = { has_realm_law_in_group = succession_gender_laws }
+            exists = culture
+            exists = rite
+        }
+        save_scope_as = oeus_law_holder
+        if = {
+            limit = { oeus_world_default_male_preference_law = yes }
+            add_realm_law_skip_effects = male_preference_law
+        }
+        else_if = {
+            limit = { oeus_eligible_male_only_law = yes }
+            add_realm_law_skip_effects = male_only_law
+        }
+        else_if = {
+            limit = { oeus_eligible_equal_law = yes }
+            add_realm_law_skip_effects = equal_law
+        }
+        else_if = {
+            limit = { oeus_eligible_female_preference_law = yes }
+            add_realm_law_skip_effects = female_preference_law
+        }
+        else_if = {
+            limit = { oeus_eligible_female_only_law = yes }
+            add_realm_law_skip_effects = female_only_law
+        }
+    }
+}
+
+oeus_fill_order_group_effect = {
+    if = {
+        limit = {
+            NOT = { has_realm_law_in_group = succession_order_laws }
+            exists = culture
+            exists = rite
+        }
+        save_scope_as = oeus_law_holder
+        if = {
+            limit = { oeus_world_default_landless_adventurer_succession_law = yes }
+            add_realm_law_skip_effects = landless_adventurer_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_mercenary_company_succession_law = yes }
+            add_realm_law_skip_effects = mercenary_company_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_merchant_succession_law = yes }
+            add_realm_law_skip_effects = merchant_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_herder_succession_law = yes }
+            add_realm_law_skip_effects = herder_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_theocratic_elective_succession_law = yes }
+            add_realm_law_skip_effects = theocratic_elective_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_clerical_appointment_law = yes }
+            add_realm_law_skip_effects = clerical_appointment_law
+        }
+        else_if = {
+            limit = { oeus_world_default_bishop_theocratic_succession_law = yes }
+            add_realm_law_skip_effects = bishop_theocratic_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_cultural_holy_order_succession_law = yes }
+            add_realm_law_skip_effects = cultural_holy_order_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_holy_order_succession_law = yes }
+            add_realm_law_skip_effects = holy_order_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_female_monastic_holy_order_succession_law = yes }
+            add_realm_law_skip_effects = female_monastic_holy_order_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_male_monastic_holy_order_succession_law = yes }
+            add_realm_law_skip_effects = male_monastic_holy_order_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_monastic_holy_order_succession_law = yes }
+            add_realm_law_skip_effects = monastic_holy_order_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_city_succession_law = yes }
+            add_realm_law_skip_effects = city_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_republican_appointment_succession_law = yes }
+            add_realm_law_skip_effects = republican_appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_republican_elective_succession_law = yes }
+            add_realm_law_skip_effects = republican_elective_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_single_heir_succession_kurultai_law = yes }
+            add_realm_law_skip_effects = single_heir_succession_kurultai_law
+        }
+        else_if = {
+            limit = { oeus_world_default_mandala_succession_law = yes }
+            add_realm_law_skip_effects = mandala_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_japanese_regency_succession_law = yes }
+            add_realm_law_skip_effects = japanese_regency_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_meritocratic_regency_succession_law = yes }
+            add_realm_law_skip_effects = meritocratic_regency_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_celestial_military_appointment_succession_law = yes }
+            add_realm_law_skip_effects = celestial_military_appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_celestial_appointment_succession_law = yes }
+            add_realm_law_skip_effects = celestial_appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_japanese_military_appointment_succession_law = yes }
+            add_realm_law_skip_effects = japanese_military_appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_japanese_appointment_succession_law = yes }
+            add_realm_law_skip_effects = japanese_appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_meritocratic_military_appointment_succession_law = yes }
+            add_realm_law_skip_effects = meritocratic_military_appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_meritocratic_appointment_succession_law = yes }
+            add_realm_law_skip_effects = meritocratic_appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_legion_military_appointment_succession_law = yes }
+            add_realm_law_skip_effects = legion_military_appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_admin_succession_law = yes }
+            add_realm_law_skip_effects = admin_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_legion_succession_law = yes }
+            add_realm_law_skip_effects = legion_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_native_succession_law = yes }
+            add_realm_law_skip_effects = native_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_tradition_succession_law = yes }
+            add_realm_law_skip_effects = tradition_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_acclamation_succession_law = yes }
+            add_realm_law_skip_effects = acclamation_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_appointment_succession_law = yes }
+            add_realm_law_skip_effects = appointment_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_clan_antagonistic_partition_succession_law = yes }
+            add_realm_law_skip_effects = clan_antagonistic_partition_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_clan_competitive_partition_succession_law = yes }
+            add_realm_law_skip_effects = clan_competitive_partition_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_clan_impassive_partition_succession_law = yes }
+            add_realm_law_skip_effects = clan_impassive_partition_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_clan_friendly_partition_succession_law = yes }
+            add_realm_law_skip_effects = clan_friendly_partition_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_clan_harmonious_partition_succession_law = yes }
+            add_realm_law_skip_effects = clan_harmonious_partition_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_single_heir_dynasty_house = yes }
+            add_realm_law_skip_effects = single_heir_dynasty_house
+        }
+        else_if = {
+            limit = { oeus_world_default_single_heir_succession_law = yes }
+            add_realm_law_skip_effects = single_heir_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_high_partition_succession_law = yes }
+            add_realm_law_skip_effects = high_partition_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_partition_succession_law = yes }
+            add_realm_law_skip_effects = partition_succession_law
+        }
+        else_if = {
+            limit = { oeus_world_default_confederate_partition_succession_law = yes }
+            add_realm_law_skip_effects = confederate_partition_succession_law
+        }
+    }
+}
+
+
+# Build a snapshot before writing any laws. This includes landed barons and
+# titular rulers, including adventurers and companies. Each holder occurs once.
+oeus_world_law_repair_effect = {
+    debug_log = "OEUS 1.5 starting realm law repair"
+    every_living_character = {
+        limit = { oeus_world_law_gap = yes }
+        add_to_list = oeus_law_candidates
+    }
+
+    # Administrative vassals may inherit the top liege's gender law.
+    every_in_list = {
+        list = oeus_law_candidates
+        limit = { is_independent_ruler = yes }
+        oeus_fill_gender_group_effect = yes
+        oeus_fill_order_group_effect = yes
+    }
+    every_in_list = {
+        list = oeus_law_candidates
+        limit = { is_independent_ruler = no }
+        oeus_fill_gender_group_effect = yes
+        oeus_fill_order_group_effect = yes
+    }
+
+    # Recheck after both passes. Leave ambiguous cases for inspection.
+    if = {
+        limit = {
+            any_in_list = {
+                list = oeus_law_candidates
+                oeus_world_law_gap = yes
+            }
+        }
+        debug_log = "OEUS 1.5 incomplete realm law repair"
+        every_in_list = {
+            list = oeus_law_candidates
+            limit = { oeus_world_law_gap = yes }
+            if = {
+                limit = { NOT = { has_realm_law_in_group = succession_gender_laws } }
+                debug_log = "OEUS 1.5 unresolved gender law"
+                debug_log_scopes = yes
+            }
+            if = {
+                limit = { NOT = { has_realm_law_in_group = succession_order_laws } }
+                debug_log = "OEUS 1.5 unresolved succession order"
+                debug_log_scopes = yes
+            }
+        }
+        send_interface_toast = {
+            type = event_generic_neutral
+            title = oeus_world_laws_partial
+        }
+    }
+    else = {
+        set_global_variable = { name = oeus_world_laws_checked_15 value = yes }
+        debug_log = "OEUS 1.5 no remaining gaps among scanned holders"
+        send_interface_toast = {
+            type = event_generic_good
+            title = oeus_world_laws_complete
+        }
+    }
+}

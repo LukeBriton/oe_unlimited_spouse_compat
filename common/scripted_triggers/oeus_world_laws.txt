@@ -1,0 +1,736 @@
+﻿# The list is built only after explicit confirmation. Never infer a missing law
+# from a missing multiple-spouse flag: some valid laws do not grant that flag.
+oeus_world_law_gap = {
+    is_alive = yes
+    exists = primary_title
+    OR = {
+        NOT = { has_realm_law_in_group = succession_gender_laws }
+        NOT = { has_realm_law_in_group = succession_order_laws }
+    }
+}
+
+# The decision's root is the player. In the rules below, the saved character
+# replaces the original law's root, which is the holder being evaluated.
+
+oeus_world_default_male_preference_law = {
+    AND = {
+        trigger_if = {
+            limit = { should_synchronize_liege_law = yes }
+            top_liege = { has_realm_law = male_preference_law }
+        }
+        trigger_else = {
+            NOT = {
+                culture = { has_cultural_parameter = female_preference_inheritance }
+            }
+            OR = {
+                faith = {
+                    NOR = {
+                        religion_tag = islam_religion
+                        AND = {
+                            scope:oeus_law_holder = {
+                                government_has_flag = government_has_merit
+                            }
+                            scope:oeus_law_holder.rite = {
+                                rite_has_parameter = male_dominated_law
+                            }
+                        }
+                    }
+                    scope:oeus_law_holder.rite = {
+                        rite_has_parameter = male_dominated_law
+                    }
+                }
+                AND = {
+                    has_realm_law = male_only_law
+                    trigger_if = {
+                        limit = { should_synchronize_liege_law = yes }
+                        NOT = {
+                            top_liege = { has_realm_law = male_only_law }
+                        }
+                    }
+                    trigger_else = {
+                        custom_tooltip = {
+                            text = culture_not_female_only_tt
+                            NOR = {
+                                rite = { rite_has_parameter = male_dominated_law }
+                                NOT = {
+                                    culture = { has_cultural_parameter = female_only_inheritance }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    AND = {
+        trigger_if = {
+            limit = {
+                government_has_flag = government_is_theocracy
+            }
+            custom_tooltip = {
+                text = gender_preference_law_not_for_clergy_tt
+                always = no
+            }
+        }
+    }
+    AND = {
+        trigger_if = {
+            limit = {
+                government_has_flag = government_is_theocracy
+            }
+            custom_tooltip = {
+                text = gender_preference_law_not_for_clergy_tt
+                always = no
+            }
+        }
+        trigger_else_if = {
+            limit = { should_synchronize_liege_law = yes }
+            top_liege = { has_realm_law = male_preference_law }
+        }
+        trigger_else_if = {
+            limit = {
+                culture = { has_cultural_parameter = male_preference_inheritance }
+            }
+            culture = { has_cultural_parameter = male_preference_inheritance }
+        }
+        trigger_else = {
+            custom_description = {
+                text = change_law_male_preference_faith_requirement
+                rite = {
+                    NOT = { rite_has_parameter = female_dominated_law }
+                }
+            }
+            custom_tooltip = {
+                text = male_preference_law_can_keep_faith_or_culture_trigger
+                OR = {
+                    rite = { rite_has_parameter = male_dominated_law }
+                    NOT = {
+                        culture = { has_cultural_parameter = female_only_inheritance }
+                    }
+                }
+            }
+        }
+    }
+}
+
+oeus_world_default_landless_adventurer_succession_law = {
+    AND = {
+        government_has_flag = government_is_landless_adventurer
+    }
+}
+
+oeus_world_default_mercenary_company_succession_law = {
+    AND = {
+        government_has_flag = government_is_mercenary
+    }
+    AND = {
+        can_have_mercenary_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_merchant_succession_law = {
+    AND = {
+        government_has_flag = government_is_merchant
+    }
+}
+
+oeus_world_default_herder_succession_law = {
+    AND = {
+        government_has_flag = government_is_herder
+    }
+    AND = {
+        can_have_herder_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_theocratic_elective_succession_law = {
+    AND = {
+        government_has_mechanic = theocracy
+        has_pam_dlc_trigger = yes
+        has_title = title:k_papal_state
+        should_use_theocratic_elective_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_clerical_appointment_law = {
+    AND = {
+        should_use_clerical_appointment_law_trigger = yes
+    }
+}
+
+oeus_world_default_bishop_theocratic_succession_law = {
+    AND = {
+        government_has_mechanic = theocracy
+    }
+    AND = {
+        can_have_bishop_theocratic_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_cultural_holy_order_succession_law = {
+    AND = {
+        government_has_flag = government_is_military_holy_order
+        primary_title ?= {
+            has_variable = order_heritage
+        }
+    }
+    AND = {
+        can_have_cultural_holy_order_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_holy_order_succession_law = {
+    AND = {
+        government_has_flag = government_is_military_holy_order
+        NOT = {
+            primary_title ?= {
+                has_variable = order_heritage
+            }
+        }
+    }
+    AND = {
+        can_have_holy_order_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_female_monastic_holy_order_succession_law = {
+    AND = {
+        government_has_flag = government_is_monastic_holy_order
+        primary_title ?= {
+            has_variable = female_order
+        }
+    }
+    AND = {
+        can_have_female_monastic_holy_order_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_male_monastic_holy_order_succession_law = {
+    AND = {
+        government_has_flag = government_is_monastic_holy_order
+        primary_title ?= {
+            has_variable = male_order
+        }
+    }
+    AND = {
+        can_have_male_monastic_holy_order_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_monastic_holy_order_succession_law = {
+    AND = {
+        government_has_flag = government_is_monastic_holy_order
+        NOR = {
+            primary_title ?= {
+                has_variable = female_order
+            }
+            primary_title ?= {
+                has_variable = male_order
+            }
+        }
+    }
+    AND = {
+        can_have_monastic_holy_order_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_city_succession_law = {
+    AND = {
+        government_has_flag = government_is_republic
+        highest_held_title_tier < tier_county
+    }
+    AND = {
+        can_have_city_succession_law_trigger = yes
+        highest_held_title_tier < tier_county
+    }
+}
+
+oeus_world_default_republican_appointment_succession_law = {
+    AND = {
+        government_has_flag = government_is_republic
+        highest_held_title_tier >= tier_county
+        liege = {
+            this != scope:oeus_law_holder
+            government_has_flag = government_is_republic
+        }
+    }
+}
+
+oeus_world_default_republican_elective_succession_law = {
+    AND = {
+        government_has_flag = government_is_republic
+        highest_held_title_tier >= tier_county
+    }
+    AND = {
+        government_has_flag = government_is_republic
+        highest_held_title_tier >= tier_county
+        liege = {
+            OR = {
+                this = scope:oeus_law_holder
+                NOT = { government_has_flag = government_is_republic }
+            }
+        }
+    }
+}
+
+oeus_world_default_single_heir_succession_kurultai_law = {
+    AND = {
+        government_has_flag = government_is_nomadic
+    }
+}
+
+oeus_world_default_mandala_succession_law = {
+    AND = {
+        realm_law_is_mandala = yes
+    }
+}
+
+oeus_world_default_japanese_regency_succession_law = {
+    AND = {
+        can_have_japanese_regency_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_meritocratic_regency_succession_law = {
+    AND = {
+        can_have_meritocratic_regency_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_celestial_military_appointment_succession_law = {
+    AND = {
+        government_has_flag = government_is_celestial
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_military_appointment_allowed_desc
+            vassal_contract_has_flag = celestial_military_appointment
+        }
+    }
+    AND = {
+        government_has_mechanic = administrative
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_military_appointment_allowed_desc
+            vassal_contract_has_flag = celestial_military_appointment
+        }
+        custom_description = {
+            text = succession_laws_must_not_be_forced_partition
+            NAND = {
+                is_independent_ruler = no
+                vassal_contract_has_flag = locked_to_partition
+            }
+        }
+    }
+}
+
+oeus_world_default_celestial_appointment_succession_law = {
+    AND = {
+        government_has_flag = government_is_celestial
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_appointment_allowed_desc
+            NOT = { vassal_contract_has_flag = celestial_military_appointment }
+        }
+    }
+    AND = {
+        government_has_mechanic = administrative
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_appointment_allowed_desc
+            NOT = { vassal_contract_has_flag = celestial_military_appointment }
+        }
+        custom_description = {
+            text = succession_laws_must_not_be_forced_partition
+            NAND = {
+                is_independent_ruler = no
+                vassal_contract_has_flag = locked_to_partition
+            }
+        }
+    }
+}
+
+oeus_world_default_japanese_military_appointment_succession_law = {
+    AND = {
+        government_has_flag = government_is_japan_administrative
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_military_appointment_allowed_desc
+            vassal_contract_has_flag = japan_administrative_military_appointment
+        }
+    }
+    AND = {
+        government_has_mechanic = administrative
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_military_appointment_allowed_desc
+            vassal_contract_has_flag = japan_administrative_military_appointment
+        }
+        custom_description = {
+            text = succession_laws_must_not_be_forced_partition
+            NAND = {
+                is_independent_ruler = no
+                vassal_contract_has_flag = locked_to_partition
+            }
+        }
+    }
+}
+
+oeus_world_default_japanese_appointment_succession_law = {
+    AND = {
+        government_has_flag = government_is_japan_administrative
+        is_independent_ruler = no
+        NOT = { has_title = title:k_chrysanthemum_throne }
+        NOT = { vassal_contract_has_flag = japan_administrative_military_appointment }
+    }
+    AND = {
+        can_keep_japanese_appointment_succession_law_trigger = yes
+        custom_tooltip = {
+            text = celestial_military_appointment_allowed_desc
+            NOT = { vassal_contract_has_flag = japan_administrative_military_appointment }
+        }
+    }
+}
+
+oeus_world_default_meritocratic_military_appointment_succession_law = {
+    AND = {
+        OR = {
+            government_has_flag = government_is_meritocratic
+            government_has_flag = government_is_steppe_admin
+        }
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_military_appointment_allowed_desc
+            vassal_contract_has_flag = meritocratic_military_appointment
+        }
+    }
+    AND = {
+        government_has_mechanic = administrative
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_military_appointment_allowed_desc
+            vassal_contract_has_flag = meritocratic_military_appointment
+        }
+        custom_description = {
+            text = succession_laws_must_not_be_forced_partition
+            NAND = {
+                is_independent_ruler = no
+                vassal_contract_has_flag = locked_to_partition
+            }
+        }
+    }
+}
+
+oeus_world_default_meritocratic_appointment_succession_law = {
+    AND = {
+        OR = {
+            government_has_flag = government_is_meritocratic
+            government_has_flag = government_is_steppe_admin
+        }
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_appointment_allowed_desc
+            NOT = { vassal_contract_has_flag = meritocratic_military_appointment }
+        }
+    }
+    AND = {
+        government_has_mechanic = administrative
+        is_independent_ruler = no
+        custom_tooltip = {
+            text = celestial_appointment_allowed_desc
+            NOT = { vassal_contract_has_flag = meritocratic_military_appointment }
+        }
+        custom_description = {
+            text = succession_laws_must_not_be_forced_partition
+            NAND = {
+                is_independent_ruler = no
+                vassal_contract_has_flag = locked_to_partition
+            }
+        }
+    }
+}
+
+oeus_world_default_legion_military_appointment_succession_law = {
+    AND = {
+        can_have_legion_military_appointment_trigger = yes
+    }
+    AND = {
+        can_keep_legion_military_appointment_trigger = yes
+    }
+}
+
+oeus_world_default_admin_succession_law = {
+    AND = {
+        trigger_if = {
+            limit = { government_has_flag = government_is_stratocratic }
+            is_vassal_stratocratic_title_trigger = yes
+            highest_held_title_tier <= tier_county
+        }
+        trigger_else = {
+            government_has_flag = government_is_bureau
+            is_independent_ruler = no
+            trigger_if = {
+                limit = { government_has_mechanic = administrative }
+                highest_held_title_tier <= tier_county
+            }
+            trigger_else = {
+                highest_held_title_tier <= tier_duchy
+            }
+        }
+    }
+    AND = {
+        can_have_admin_succession_law_trigger = yes
+        NOT = { government_has_flag = government_is_celestial }
+    }
+}
+
+oeus_world_default_legion_succession_law = {
+    AND = {
+        trigger_if = {
+            limit = { government_has_flag = government_is_stratocratic }
+            is_top_stratocratic_title_trigger = yes
+        }
+        trigger_else = {
+            historical_legion_succession_law_trigger = yes
+            NOT = {
+                historical_succession_access_single_heir_dynasty_house_trigger = yes
+            }
+        }
+    }
+    AND = {
+        can_keep_legion_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_native_succession_law = {
+    AND = {
+        government_has_flag = government_is_native
+    }
+}
+
+oeus_world_default_tradition_succession_law = {
+    AND = {
+        can_have_tradition_succession_law_trigger = yes
+    }
+    AND = {
+        can_keep_tradition_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_acclamation_succession_law = {
+    AND = {
+        can_have_acclamation_succession_law_trigger = yes
+    }
+    AND = {
+        can_keep_acclamation_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_appointment_succession_law = {
+    AND = {
+        government_has_mechanic = administrative
+        NOR = {
+            government_has_flag = government_is_japan_administrative
+            government_has_flag = government_has_merit
+        }
+        is_independent_ruler = no
+    }
+    AND = {
+        can_keep_appointment_succession_law_trigger = yes
+        custom_description = {
+            text = succession_laws_must_not_be_forced_partition
+            NAND = {
+                top_liege != this
+                vassal_contract_has_flag = locked_to_partition
+            }
+        }
+    }
+}
+
+oeus_world_default_clan_antagonistic_partition_succession_law = {
+    AND = {
+        government_has_flag = government_is_clan
+        house ?= { has_house_unity_stage = antagonistic }
+    }
+    AND = {
+        government_has_flag = government_is_clan
+        house ?= {
+            has_house_unity_stage = antagonistic
+        }
+    }
+}
+
+oeus_world_default_clan_competitive_partition_succession_law = {
+    AND = {
+        government_has_flag = government_is_clan
+        house ?= { has_house_unity_stage = competitive }
+    }
+    AND = {
+        government_has_flag = government_is_clan
+        house ?= {
+            has_house_unity_stage = competitive
+        }
+    }
+}
+
+oeus_world_default_clan_impassive_partition_succession_law = {
+    AND = {
+        government_has_flag = government_is_clan
+        house ?= {
+            OR = {
+                has_house_unity_stage = impassive
+                has_house_unity = no
+            }
+        }
+    }
+}
+
+oeus_world_default_clan_friendly_partition_succession_law = {
+    AND = {
+        government_has_flag = government_is_clan
+        house ?= { has_house_unity_stage = friendly }
+    }
+    AND = {
+        government_has_flag = government_is_clan
+        house ?= {
+            has_house_unity_stage = friendly
+        }
+    }
+}
+
+oeus_world_default_clan_harmonious_partition_succession_law = {
+    AND = {
+        government_has_flag = government_is_clan
+        house ?= {
+            has_house_unity_stage = harmonious
+        }
+    }
+}
+
+oeus_world_default_single_heir_dynasty_house = {
+    AND = {
+        historical_succession_access_single_heir_dynasty_house_trigger = yes
+        NOT = { government_has_mechanic = administrative }
+    }
+    AND = {
+        can_keep_single_heir_dynasty_house_trigger = yes
+        custom_description = {
+            text = succession_laws_must_not_be_forced_partition
+            NAND = {
+                top_liege != this
+                vassal_contract_has_flag = locked_to_partition
+            }
+        }
+    }
+}
+
+oeus_world_default_single_heir_succession_law = {
+    AND = {
+        NOT = { government_has_flag = government_is_mercenary }
+        OR = {
+            historical_succession_access_single_heir_succession_law_trigger = yes
+            culture = {
+                has_innovation = innovation_primogeniture
+            }
+        }
+    }
+    AND = {
+        can_keep_single_heir_succession_law_trigger = yes
+        custom_description = {
+            text = succession_laws_must_not_be_forced_partition
+            NAND = {
+                top_liege != this
+                vassal_contract_has_flag = locked_to_partition
+            }
+        }
+    }
+}
+
+oeus_world_default_high_partition_succession_law = {
+    AND = {
+        NOR = {
+            historical_succession_access_single_heir_succession_law_trigger = yes
+            historical_succession_access_single_heir_succession_law_youngest_trigger = yes
+            historical_succession_access_single_heir_dynasty_house_trigger = yes
+        }
+        government_has_flag = government_is_feudal
+        culture = {
+            has_innovation = innovation_heraldry
+            NOT = {
+                has_innovation = innovation_primogeniture
+            }
+        }
+        NOT = { government_has_mechanic = administrative }
+    }
+    AND = {
+        can_keep_high_partition_succession_law_trigger = yes
+    }
+}
+
+oeus_world_default_partition_succession_law = {
+    AND = {
+        OR = {
+            AND = {
+                NOR = {
+                    historical_succession_access_single_heir_succession_law_trigger = yes
+                    historical_succession_access_single_heir_succession_law_youngest_trigger = yes
+                    historical_succession_access_single_heir_dynasty_house_trigger = yes
+                }
+                government_has_flag = government_is_feudal
+                culture = {
+                    has_innovation = innovation_hereditary_rule
+                    NOT = {
+                        has_innovation = innovation_heraldry
+                    }
+                }
+                NOT = { government_has_mechanic = administrative }
+            }
+            AND = {
+                government_has_flag = government_is_japan_feudal
+                can_have_partition_succession_law_trigger = yes
+            }
+        }
+    }
+    AND = {
+        OR = {
+            can_keep_partition_succession_law_trigger = yes
+            trigger_if = {
+                limit = {
+                    exists = primary_title
+                }
+                is_confederation_member = yes
+            }
+        }
+    }
+}
+
+oeus_world_default_confederate_partition_succession_law = {
+    AND = {
+        NOR = {
+            historical_succession_access_single_heir_succession_law_trigger = yes
+            historical_succession_access_single_heir_succession_law_youngest_trigger = yes
+            historical_succession_access_single_heir_dynasty_house_trigger = yes
+        }
+        OR = {
+            AND = {
+                government_has_flag = government_is_feudal
+                culture = {
+                    NOR = {
+                        has_innovation = innovation_hereditary_rule
+                        has_innovation = innovation_heraldry
+                    }
+                }
+            }
+            government_has_flag = government_is_tribal
+        }
+    }
+    AND = {
+        trigger_if = {
+            limit = {
+                government_has_flag = government_is_japan_feudal
+                tgp_realm_has_ceremonial_liege_trigger = yes
+            }
+            is_independent_ruler = no
+        }
+        trigger_else = { always = yes }
+    }
+}

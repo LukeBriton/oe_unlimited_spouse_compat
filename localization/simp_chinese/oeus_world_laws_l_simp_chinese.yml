@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+ oeus_world_laws_decision: "修复全图缺失的继承法（旧档）"
+ oeus_world_laws_decision_desc: "仅供继承法缺失的旧存档使用。建议先另存备份。确认后将扫描所有持有头衔的角色，包括玩家和电脑角色，并按政体、信仰、文化与领主条件补齐缺失的性别继承法和继承顺序法。已有法律和头衔专属法律保持不变。继承人可能改变，扫描期间游戏可能短暂停顿。"
+ oeus_world_laws_decision_tooltip: "只补空缺的法律组。找不到合适法律的角色会保留原状，并记入调试日志。"
+ oeus_world_laws_decision_confirm: "检查全图并补齐缺法"
+ oeus_world_laws_complete: "检查完成，未发现剩余的继承法空缺"
+ oeus_world_laws_partial: "仍有角色缺少继承法，请查看调试日志中的 OEUS 1.5 记录"

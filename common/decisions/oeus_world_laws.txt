@@ -1,0 +1,14 @@
+﻿oeus_world_laws_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_family_tree.dds" }
+    ai_check_interval = 0
+    sort_order = 100
+    is_shown = {
+        is_ai = no
+        is_alive = yes
+        NOT = { has_global_variable = oeus_world_laws_checked_15 }
+    }
+    effect = {
+        hidden_effect = { oeus_world_law_repair_effect = yes }
+        custom_tooltip = oeus_world_laws_decision_tooltip
+    }
+}

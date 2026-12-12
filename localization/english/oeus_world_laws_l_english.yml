@@ -1,0 +1,7 @@
+﻿l_english:
+ oeus_world_laws_decision: "Restore missing succession laws worldwide"
+ oeus_world_laws_decision_desc: "For older saves missing succession laws. Save a separate backup first. This checks all title holders, including AI rulers, and fills missing realm gender and succession order laws according to government, faith, culture and liege. Existing and title-specific laws are preserved. Heirs may change. The scan may pause the game briefly."
+ oeus_world_laws_decision_tooltip: "Only empty groups are filled. Unresolved cases are left unchanged and logged."
+ oeus_world_laws_decision_confirm: "Check all holders and restore missing laws"
+ oeus_world_laws_complete: "Check complete. No remaining succession law gaps found."
+ oeus_world_laws_partial: "Some rulers still lack laws. See OEUS 1.5 in debug.log."
