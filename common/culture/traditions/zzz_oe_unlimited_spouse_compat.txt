@@ -154,3 +154,152 @@ tradition_tgp_court_machinations = {
 		}
 	}
 }
+
+tradition_chinese_succession = {
+	category = regional
+
+	layers = {
+		0 = intrigue
+		1 = indian
+		4 = crown.dds
+	}
+	
+	is_shown = {
+		OR = {
+			has_cultural_pillar = heritage_chinese
+			scope:character = {
+				has_title = title:h_china
+			}
+		}
+	}
+	can_pick = {
+		OR = {
+			has_cultural_pillar = heritage_chinese
+			scope:character = {
+				has_title = title:h_china
+			}
+		}
+		custom_tooltip = {
+			text = cannot_have_tradition_court_eunuchs
+			NOT = { culture_tradition:tradition_court_eunuchs = { is_in_list = traits } }
+		}
+		custom_tooltip = {
+			text = cannot_have_tradition_merciful_blindings
+			NOT = { culture_tradition:tradition_merciful_blindings = { is_in_list = traits } }
+		}
+		custom_tooltip = {
+			text = only_one_chinese_state_tradition_allowed
+			NOT = { culture_tradition:tradition_tgp_court_machinations = { is_in_list = traits } }
+		}
+	}
+
+	partners = {
+		number_of_spouses = 99
+		number_of_consorts = 99
+		number_of_consorts_by_tier = {
+			hegemony = 99
+		}
+	}
+
+	
+	parameters = {
+		#大河文明 - 先进工程
+		next_level_cities = yes
+		next_level_monasteries = yes
+		can_travel_along_rivers = yes
+
+		#安土重迁 - 孤立主义
+		courtiers_less_likely_to_leave_same_culture_court = yes
+		cultural_house_personal_scheme_success_chance = yes
+		dislikes_marrying_outside_of_culture = yes
+		ai_doesnt_marry_outside_culture = yes
+
+		#宗法父权
+		patriarch_society = yes  #拆分为具体功能
+		#male_only_inheritance = yes
+		#male_preference_inheritance = yes
+		can_have_tradition_succession_law = yes
+		house_marriage_banned = yes
+
+		#残酷斗争
+		can_blind_prisoners = yes
+		can_castrate_prisoners = yes
+		eunuch_trait_bonuses = yes
+		can_appoint_chief_eunuch = yes
+		#车书万里（原中央集权革新并入）
+		centralized_bureaucracy = yes
+		unlock_maa_china_west_modao = yes
+		unlock_maa_thunder = yes
+
+		#天人交感 - 天道天命 - 阴阳调和 - 中庸之道  
+		#慎终追远 - 哲人文化
+	
+	}
+	character_modifier = {
+		eligible_child_opinion = -20
+		short_reign_duration_mult = -0.5
+		ai_amenity_target_baseline = 0.75
+		ai_amenity_spending = 1
+		long_reign_bonus_mult = 0.5
+		tyranny_loss_mult = 0.2
+		diplomatic_range_mult = -0.25
+		dynasty_house_opinion = 10
+		tax_slot_add = 1
+		#车书万里遗产（原中央集权革新修正）
+		cultural_head_fascination_mult = 0.05
+		domain_limit = 1
+		vassal_limit = 10
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					scope:character = {
+						OR = {
+							has_title = title:c_henan
+							has_title = title:c_jingzhao
+							has_title = title:c_bianzhou
+							has_title = title:c_yanzhou
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = changan_desc
+				}
+			}
+			
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_chinese_succession }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = { value = 100 }
+}
