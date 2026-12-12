@@ -1,0 +1,12 @@
+﻿oeus_restore_gender_law_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_family_tree.dds" }
+    ai_check_interval = 0
+    is_shown = { oeus_needs_gender_law = yes }
+    is_valid = {
+        custom_tooltip = {
+            text = oeus_has_suitable_law_tt
+            oeus_has_suitable_law = yes
+        }
+    }
+    effect = { oeus_restore_gender_law_effect = yes }
+}

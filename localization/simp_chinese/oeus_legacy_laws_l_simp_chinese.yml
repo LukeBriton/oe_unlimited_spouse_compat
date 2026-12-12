@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+ oeus_restore_gender_law_decision: "修复旧档的性别继承法"
+ oeus_restore_gender_law_decision_desc: "我的领地缺少性别继承法。根据当前信仰、文化、政体和领主的法律补定一项适用的法律。这可能改变继承人和可拥有的配偶数量。其他法律保持不变。"
+ oeus_restore_gender_law_decision_tooltip: "为当前角色补上缺失的性别继承法。"
+ oeus_restore_gender_law_decision_confirm: "补上缺失的法律"
+ oeus_has_suitable_law_tt: "存在符合当前条件且可保留的性别继承法。若须遵循最高领主的法律，领主也须具备该法律。"
+ oeus_legacy_law_success: "已补上性别继承法，请核对继承人"

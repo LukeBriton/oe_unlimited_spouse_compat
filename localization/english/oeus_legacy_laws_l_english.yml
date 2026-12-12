@@ -1,0 +1,7 @@
+﻿l_english:
+ oeus_restore_gender_law_decision: "Restore missing gender succession law"
+ oeus_restore_gender_law_decision_desc: "My realm has no gender succession law. Restore an eligible law based on faith, culture, government and liege. This may change my heir and spouse limit. Other laws remain unchanged."
+ oeus_restore_gender_law_decision_tooltip: "Restore the missing gender succession law for this character."
+ oeus_restore_gender_law_decision_confirm: "Restore the missing law"
+ oeus_has_suitable_law_tt: "An eligible gender succession law can be retained. If synchronization is required, the top liege must also have a valid law."
+ oeus_legacy_law_success: "Gender succession law restored. Check your heir."

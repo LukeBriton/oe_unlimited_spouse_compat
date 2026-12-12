@@ -1,0 +1,8 @@
+﻿# A mid-campaign install cannot depend on a new-campaign event.
+quarterly_playable_pulse = {
+    on_actions = { oeus_check_player_laws }
+}
+oeus_check_player_laws = {
+    trigger = { is_ai = no }
+    effect = { oeus_restore_gender_law_effect = yes }
+}

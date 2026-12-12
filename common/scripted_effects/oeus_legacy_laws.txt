@@ -1,0 +1,34 @@
+﻿# The player is root for both the decision and the quarterly pulse.
+oeus_restore_gender_law_effect = {
+    if = {
+        limit = { oeus_needs_gender_law = yes }
+        if = {
+            limit = { oeus_eligible_male_preference_law = yes }
+            add_realm_law_skip_effects = male_preference_law
+        }
+        else_if = {
+            limit = { oeus_eligible_male_only_law = yes }
+            add_realm_law_skip_effects = male_only_law
+        }
+        else_if = {
+            limit = { oeus_eligible_equal_law = yes }
+            add_realm_law_skip_effects = equal_law
+        }
+        else_if = {
+            limit = { oeus_eligible_female_preference_law = yes }
+            add_realm_law_skip_effects = female_preference_law
+        }
+        else_if = {
+            limit = { oeus_eligible_female_only_law = yes }
+            add_realm_law_skip_effects = female_only_law
+        }
+        if = {
+            limit = { has_realm_law_in_group = succession_gender_laws }
+            debug_log = "OEUS 1.3 restored missing player gender law"
+            send_interface_toast = {
+                type = event_generic_good
+                title = oeus_legacy_law_success
+            }
+        }
+    }
+}
