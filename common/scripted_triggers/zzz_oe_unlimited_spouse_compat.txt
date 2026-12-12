@@ -1,0 +1,5 @@
+﻿# Skip only the additional Oriental Empires house check.
+# Faith and other eligibility checks run separately in the marriage interaction.
+oe_house_marriage_banned_check = {
+    always = yes
+}
