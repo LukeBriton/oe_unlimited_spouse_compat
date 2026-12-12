@@ -1,0 +1,61 @@
+﻿# Used only in the scope of a current spouse or that spouse's living close relative.
+# A saved opinion does not say which wedding applied a given stack.
+oeus_remove_relative_penalty_effect = {
+    if = {
+        limit = {
+            this != scope:oeus_married_player
+            has_opinion_modifier = {
+                target = scope:oeus_married_player
+                modifier = relative_in_blasphemous_union_opinion
+            }
+        }
+        remove_opinion = {
+            target = scope:oeus_married_player
+            modifier = relative_in_blasphemous_union_opinion
+            single = no
+        }
+    }
+}
+
+# Character scope may differ from root when the player was the minor partner.
+oeus_clear_marriage_penalties_effect = {
+    if = {
+        limit = {
+            is_ai = no
+            is_alive = yes
+            any_spouse = { count >= 2 }
+        }
+        save_scope_as = oeus_married_player
+        every_spouse = {
+            if = {
+                limit = {
+                    has_opinion_modifier = {
+                        target = scope:oeus_married_player
+                        modifier = polygamous_marriage_opinion
+                    }
+                }
+                remove_opinion = {
+                    target = scope:oeus_married_player
+                    modifier = polygamous_marriage_opinion
+                }
+            }
+            # Spouses can also have accumulated the family penalty for each other.
+            oeus_remove_relative_penalty_effect = yes
+            every_close_family_member = {
+                oeus_remove_relative_penalty_effect = yes
+            }
+        }
+    }
+}
+
+# Some interactions apply family opinions after the marriage hook returns.
+oeus_handle_new_marriage_effect = {
+    if = {
+        limit = { is_ai = no }
+        oeus_clear_marriage_penalties_effect = yes
+        trigger_event = {
+            on_action = oeus_recheck_marriage_opinions
+            days = 1
+        }
+    }
+}

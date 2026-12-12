@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ oeus_clear_marriage_penalties_decision: "清除多配偶好感惩罚"
+ oeus_clear_marriage_penalties_decision_desc: "清除现任配偶对我的“不是单配偶制婚姻”惩罚，并清除现任配偶及其近亲对我的所有“强迫我的亲人进行亵渎的结合”惩罚。游戏也会将部分其他结合记在后一项下，这些同名记录将一起清除。"
+ oeus_clear_marriage_penalties_decision_tooltip: "清除这两项好感惩罚及其叠加层数。保留其他好感修正、信仰和婚姻关系。"
+ oeus_clear_marriage_penalties_decision_confirm: "清除惩罚"

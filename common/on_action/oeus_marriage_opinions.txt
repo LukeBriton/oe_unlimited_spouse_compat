@@ -1,0 +1,27 @@
+﻿on_marriage = {
+    on_actions = { oeus_marriage_opinion_update }
+}
+oeus_marriage_opinion_update = {
+    effect = {
+        if = {
+            limit = { is_ai = no }
+            oeus_handle_new_marriage_effect = yes
+        }
+        if = {
+            limit = {
+                exists = scope:spouse
+                scope:spouse = { is_ai = no }
+            }
+            scope:spouse = { oeus_handle_new_marriage_effect = yes }
+        }
+    }
+}
+
+# Reuse the next-day check for saves created before this patch.
+quarterly_playable_pulse = {
+    on_actions = { oeus_recheck_marriage_opinions }
+}
+oeus_recheck_marriage_opinions = {
+    trigger = { is_ai = no }
+    effect = { oeus_clear_marriage_penalties_effect = yes }
+}

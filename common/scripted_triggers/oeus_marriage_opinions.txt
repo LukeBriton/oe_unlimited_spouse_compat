@@ -1,0 +1,16 @@
+﻿# This test is only used by the decision, where root is the human ruler.
+oeus_has_marriage_penalties = {
+    is_ai = no
+    is_alive = yes
+    any_spouse = { count >= 2 }
+    any_spouse = {
+        OR = {
+            has_opinion_modifier = { target = root modifier = polygamous_marriage_opinion }
+            has_opinion_modifier = { target = root modifier = relative_in_blasphemous_union_opinion }
+            any_close_family_member = {
+                this != root
+                has_opinion_modifier = { target = root modifier = relative_in_blasphemous_union_opinion }
+            }
+        }
+    }
+}
