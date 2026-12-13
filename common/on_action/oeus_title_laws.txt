@@ -37,3 +37,15 @@ oeus_title_recheck_created = {
         scope:oeus_new_title = { oeus_title_check_effect = { WRITE = yes } }
     }
 }
+
+# A decision's tooltip evaluates scope values even inside hidden_effect.
+# Dispatch only on confirmation. No delay, so the scan also works while paused.
+oeus_title_run_audit = {
+    trigger = { is_ai = no is_alive = yes }
+    effect = { oeus_title_scan_effect = { WRITE = no RESULT = oeus_title_audit_result } }
+}
+
+oeus_title_run_repair = {
+    trigger = { is_ai = no is_alive = yes }
+    effect = { oeus_title_scan_effect = { WRITE = yes RESULT = oeus_title_repair_result } }
+}

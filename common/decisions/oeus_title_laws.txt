@@ -7,7 +7,7 @@
         is_alive = yes
     }
     effect = {
-        hidden_effect = { oeus_title_scan_effect = { WRITE = no RESULT = oeus_title_audit_result } }
+        hidden_effect = { trigger_event = { on_action = oeus_title_run_audit } }
         custom_tooltip = oeus_title_audit_decision_tooltip
     }
 }
@@ -21,7 +21,7 @@ oeus_title_repair_decision = {
         is_alive = yes
     }
     effect = {
-        hidden_effect = { oeus_title_scan_effect = { WRITE = yes RESULT = oeus_title_repair_result } }
+        hidden_effect = { trigger_event = { on_action = oeus_title_run_repair } }
         custom_tooltip = oeus_title_repair_decision_tooltip
     }
 }

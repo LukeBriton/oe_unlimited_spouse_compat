@@ -133,11 +133,38 @@ oeus_title_can_restore_gender = {
     }
 }
 
-# A separate, hereditary title in the OE history. Do not duplicate a realm law.
+# Character scope. Optional Hanfan liuhou / dizhang and other custom appointments
+# use this flag. Keep their realm succession effective without a hard mod dependency.
+# Only the known vanilla and OE appointments may receive a historical override.
+oeus_title_custom_appointment = {
+    has_realm_law_flag = appointment_type_succession
+    NOT = {
+        OR = {
+            has_realm_law = acclamation_succession_law
+            has_realm_law = appointment_succession_law
+            has_realm_law = clerical_appointment_law
+            has_realm_law = celestial_appointment_succession_law
+            has_realm_law = celestial_military_appointment_succession_law
+            has_realm_law = japanese_regency_succession_law
+            has_realm_law = japanese_appointment_succession_law
+            has_realm_law = japanese_military_appointment_succession_law
+            has_realm_law = meritocratic_appointment_succession_law
+            has_realm_law = meritocratic_military_appointment_succession_law
+            has_realm_law = meritocratic_regency_succession_law
+            has_realm_law = republican_appointment_succession_law
+            has_realm_law = legion_military_appointment_succession_law
+        }
+    }
+}
+
+# Title scope. A separate, hereditary title in the OE history. Do not duplicate a realm law.
 oeus_title_can_restore_single_heir = {
     NOT = { has_variable = oeus_restored_single_heir_succession_law }
     NOT = { exists = var:administrative_ui_special_title.holder }
-    holder = { NOT = { has_realm_law = single_heir_succession_law } }
+    holder = {
+        NOT = { has_realm_law = single_heir_succession_law }
+        oeus_title_custom_appointment = no
+    }
     OR = {
         AND = {
             this = title:d_tianshi
