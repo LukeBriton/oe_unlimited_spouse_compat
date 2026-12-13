@@ -1,0 +1,189 @@
+﻿# Title scope. has_realm_law_in_group would query the wrong object here.
+# CK3 1.21 + OE. Also protect flagged elective and appointment laws from other mods.
+oeus_title_has_order = {
+    OR = {
+        has_title_law_flag = elective_succession_law
+        has_title_law_flag = appointment_type_succession
+        has_title_law_flag = advanced_succession_law
+        has_title_law = confederate_partition_succession_law
+        has_title_law = partition_succession_law
+        has_title_law = high_partition_succession_law
+        has_title_law = single_heir_succession_law
+        has_title_law = single_heir_succession_kurultai_law
+        has_title_law = single_heir_succession_law_youngest
+        has_title_law = single_heir_dynasty_house
+        has_title_law = acclamation_succession_law
+        has_title_law = appointment_succession_law
+        has_title_law = landless_adventurer_succession_law
+        has_title_law = theocratic_elective_succession_law
+        has_title_law = clerical_appointment_law
+        has_title_law = bishop_theocratic_succession_law
+        has_title_law = holy_order_succession_law
+        has_title_law = cultural_holy_order_succession_law
+        has_title_law = monastic_holy_order_succession_law
+        has_title_law = female_monastic_holy_order_succession_law
+        has_title_law = male_monastic_holy_order_succession_law
+        has_title_law = mercenary_company_succession_law
+        has_title_law = city_succession_law
+        has_title_law = republican_despot_succession_law
+        has_title_law = clan_antagonistic_partition_succession_law
+        has_title_law = clan_competitive_partition_succession_law
+        has_title_law = clan_impassive_partition_succession_law
+        has_title_law = clan_friendly_partition_succession_law
+        has_title_law = clan_harmonious_partition_succession_law
+        has_title_law = herder_succession_law
+        has_title_law = celestial_appointment_succession_law
+        has_title_law = celestial_military_appointment_succession_law
+        has_title_law = japanese_regency_succession_law
+        has_title_law = japanese_appointment_succession_law
+        has_title_law = japanese_military_appointment_succession_law
+        has_title_law = mandala_succession_law
+        has_title_law = meritocratic_appointment_succession_law
+        has_title_law = meritocratic_military_appointment_succession_law
+        has_title_law = meritocratic_regency_succession_law
+        has_title_law = merchant_succession_law
+        has_title_law = republican_elective_succession_law
+        has_title_law = republican_appointment_succession_law
+        has_title_law = admin_succession_law
+        has_title_law = legion_succession_law
+        has_title_law = native_succession_law
+        has_title_law = official_succession_law
+        has_title_law = tradition_succession_law
+        has_title_law = legion_military_appointment_succession_law
+        has_title_law = feudal_elective_succession_law
+        has_title_law = princely_elective_succession_law
+        has_title_law = saxon_elective_succession_law
+        has_title_law = scandinavian_elective_succession_law
+        has_title_law = gaelic_elective_succession_law
+        has_title_law = tribal_elective_succession_law
+        has_title_law = temporal_head_of_faith_succession_law
+        has_title_law = noble_family_succession_law
+        has_title_law = law_of_the_land_succession_law
+        has_title_law = confederation_elective_succession_law
+        has_title_law = celestial_ministry_appointment_succession_law
+        has_title_law = celestial_grand_marshal_appointment_succession_law
+    }
+}
+
+oeus_title_has_gender = {
+    OR = {
+        has_title_law = male_only_law
+        has_title_law = male_preference_law
+        has_title_law = equal_law
+        has_title_law = female_preference_law
+        has_title_law = female_only_law
+    }
+}
+
+# Dates in history/titles. Never advance a bookmark's history as the campaign ages.
+oeus_title_historical_male_only = {
+    OR = {
+        AND = { this = title:k_france game_start_date >= 481.1.1 }
+        AND = { this = title:k_aquitaine game_start_date >= 778.1.1 }
+        AND = { this = title:e_hre game_start_date >= 800.12.25 }
+        AND = { this = title:d_dianqian has_title_law = legion_succession_law }
+        AND = { this = title:d_tianshi game_start_date >= 866.1.1 }
+        AND = { this = title:d_verona game_start_date >= 1061.1.1 }
+        AND = {
+            game_start_date >= 1178.1.1
+            OR = {
+                this = title:d_pronsk
+                this = title:d_volhynia
+                this = title:d_halych
+                this = title:d_opolye
+                this = title:d_ryazan
+                this = title:d_kiev
+                this = title:d_turov
+                this = title:d_pereyaslavl
+                this = title:d_chernigov
+                this = title:d_minsk
+                this = title:d_polotsk
+                this = title:d_smolensk
+            }
+        }
+    }
+}
+
+oeus_title_can_restore_gender = {
+    oeus_title_historical_male_only = yes
+    has_game_rule = default_gender_equality
+    can_title_have_law_general_trigger = yes
+    oeus_title_has_gender = no
+    NOT = { has_variable = oeus_restored_male_only_law }
+    holder = { has_realm_law = male_preference_law }
+    # The HRE's election must be intact. Never reinstate an abolished election.
+    trigger_if = {
+        limit = { this = title:e_hre }
+        holder = { government_has_flag = government_is_feudal }
+        has_title_law = princely_elective_succession_law
+    }
+    trigger_else_if = {
+        limit = { this = title:d_dianqian }
+        holder = { government_has_flag = government_is_stratocratic }
+    }
+    trigger_else = {
+        holder = { government_has_flag = government_is_feudal }
+        OR = {
+            oeus_title_has_order = no
+            AND = {
+                this = title:d_tianshi
+                has_title_law = single_heir_succession_law
+            }
+        }
+    }
+}
+
+# A separate, hereditary title in the OE history. Do not duplicate a realm law.
+oeus_title_can_restore_single_heir = {
+    NOT = { has_variable = oeus_restored_single_heir_succession_law }
+    NOT = { exists = var:administrative_ui_special_title.holder }
+    holder = { NOT = { has_realm_law = single_heir_succession_law } }
+    OR = {
+        AND = {
+            this = title:d_tianshi
+            game_start_date >= 866.1.1
+            holder = { government_has_flag = government_is_feudal }
+        }
+        AND = {
+            this = title:k_khitan
+            game_start_date >= 906.12.1
+            holder = { government_has_flag = government_is_steppe_admin }
+        }
+        AND = {
+            this = title:k_hedong
+            game_start_date >= 907.5.12
+            holder = { government_has_flag = government_is_celestial }
+        }
+        AND = {
+            this = title:d_xiasui
+            game_start_date >= 935.3.19
+            holder = { government_has_flag = government_is_meritocratic }
+        }
+        AND = {
+            this = title:e_jin
+            game_start_date >= 1127.1.1
+            holder = { government_has_flag = government_is_ulus }
+        }
+    }
+}
+
+oeus_title_is_ministry = {
+    OR = {
+        tgp_is_civilian_minister_title = yes
+        this = title:e_minister_grand_marshal
+    }
+}
+
+# Only a shortlist proceeds to the more expensive checks.
+oeus_title_in_scope = {
+    exists = holder
+    OR = {
+        is_noble_family_title = yes
+        oeus_title_is_ministry = yes
+        oeus_title_historical_male_only = yes
+        this = title:k_khitan
+        this = title:k_hedong
+        this = title:d_xiasui
+        this = title:e_jin
+    }
+}

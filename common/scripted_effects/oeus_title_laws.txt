@@ -1,0 +1,115 @@
+﻿# Title scope. Share the candidate path across preview, manual repair and creation.
+# Only the write branch persists anything. A successful addition is remembered so a
+# later repeal of that specific law is respected, including on a new manual scan.
+oeus_title_candidate_effect = {
+    save_scope_as = oeus_candidate_title
+    change_local_variable = { name = oeus_candidates add = 1 }
+    if = {
+        limit = { always = $WRITE$ }
+        add_title_law = $LAW$
+        if = {
+            limit = { has_title_law = $LAW$ }
+            set_variable = oeus_restored_$LAW$
+            change_local_variable = { name = oeus_restored add = 1 }
+            debug_log = "OEUS 1.6 added $LAW$"
+        }
+        else = {
+            debug_log = "OEUS 1.6 unresolved $LAW$"
+        }
+    }
+    else = {
+        debug_log = "OEUS 1.6 candidate $LAW$"
+    }
+    debug_log_scopes = yes
+}
+
+oeus_title_check_effect = {
+    # Never use title overrides to mask missing realm laws.
+    if = {
+        limit = {
+            holder = {
+                has_realm_law_in_group = succession_gender_laws
+                has_realm_law_in_group = succession_order_laws
+            }
+        }
+        if = {
+            limit = { oeus_title_can_restore_gender = yes }
+            oeus_title_candidate_effect = { WRITE = $WRITE$ LAW = male_only_law }
+        }
+        if = {
+            limit = { oeus_title_has_order = no }
+            if = {
+                limit = { oeus_title_can_restore_single_heir = yes }
+                oeus_title_candidate_effect = { WRITE = $WRITE$ LAW = single_heir_succession_law }
+            }
+            else_if = {
+                limit = {
+                    is_noble_family_title = yes
+                    holder = {
+                        government_has_flag = government_has_powerful_families
+                        NOT = { government_has_flag = government_is_merchant }
+                    }
+                    NOT = { has_variable = oeus_restored_noble_family_succession_law }
+                }
+                oeus_title_candidate_effect = { WRITE = $WRITE$ LAW = noble_family_succession_law }
+            }
+            else_if = {
+                limit = {
+                    oeus_title_is_ministry = yes
+                    holder = { government_has_flag = government_is_celestial }
+                }
+                if = {
+                    limit = {
+                        this = title:e_minister_grand_marshal
+                        NOT = { has_variable = oeus_restored_celestial_grand_marshal_appointment_succession_law }
+                    }
+                    oeus_title_candidate_effect = { WRITE = $WRITE$ LAW = celestial_grand_marshal_appointment_succession_law }
+                }
+                else_if = {
+                    limit = {
+                        tgp_is_civilian_minister_title = yes
+                        NOT = { has_variable = oeus_restored_celestial_ministry_appointment_succession_law }
+                    }
+                    oeus_title_candidate_effect = { WRITE = $WRITE$ LAW = celestial_ministry_appointment_succession_law }
+                }
+            }
+        }
+    }
+    else = {
+        change_local_variable = { name = oeus_skipped add = 1 }
+        debug_log = "OEUS 1.6 skipped - missing realm laws"
+        debug_log_scopes = yes
+    }
+}
+
+oeus_title_init_counts_effect = {
+    set_local_variable = { name = oeus_candidates value = 0 }
+    set_local_variable = { name = oeus_restored value = 0 }
+    set_local_variable = { name = oeus_skipped value = 0 }
+}
+
+# Root: the player taking the decision. Collect titles before any succession changes.
+oeus_title_scan_effect = {
+    oeus_title_init_counts_effect = yes
+    debug_log = "OEUS 1.6 scan start, write = $WRITE$"
+    every_living_character = {
+        limit = { exists = primary_title }
+        every_held_title = {
+            limit = { oeus_title_in_scope = yes }
+            add_to_list = oeus_title_targets
+        }
+    }
+    every_in_list = {
+        list = oeus_title_targets
+        limit = { exists = holder }
+        oeus_title_check_effect = { WRITE = $WRITE$ }
+    }
+    save_scope_value_as = { name = oeus_candidate_count value = local_var:oeus_candidates }
+    save_scope_value_as = { name = oeus_success_count value = local_var:oeus_restored }
+    save_scope_value_as = { name = oeus_skipped_count value = local_var:oeus_skipped }
+    send_interface_toast = {
+        type = event_generic_neutral
+        title = $RESULT$
+    }
+    debug_log = "OEUS 1.6 scan finished"
+}

@@ -1,0 +1,39 @@
+﻿# Append to CK3's hook. Do not run after ordinary inheritance, grants or conquest.
+on_title_gain = {
+    on_actions = { oeus_title_created }
+}
+
+oeus_title_created = {
+    trigger = {
+        has_global_variable = oeus_watch_new_titles
+        exists = scope:title
+        OR = {
+            scope:transfer_type = flag:created
+            AND = {
+                scope:transfer_type = flag:appointment
+                NOT = { exists = scope:previous_holder }
+            }
+        }
+        scope:title = { oeus_title_in_scope = yes }
+    }
+    effect = {
+        scope:title = { save_scope_as = oeus_new_title }
+        # Let the original creation and appointment effects finish first.
+        trigger_event = { on_action = oeus_title_recheck_created days = 1 }
+    }
+}
+
+oeus_title_recheck_created = {
+    trigger = {
+        has_global_variable = oeus_watch_new_titles
+        exists = scope:oeus_new_title
+        scope:oeus_new_title = {
+            holder = root
+            oeus_title_in_scope = yes
+        }
+    }
+    effect = {
+        oeus_title_init_counts_effect = yes
+        scope:oeus_new_title = { oeus_title_check_effect = { WRITE = yes } }
+    }
+}

@@ -1,0 +1,57 @@
+﻿oeus_title_audit_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_family_tree.dds" }
+    ai_check_interval = 0
+    sort_order = 99
+    is_shown = {
+        is_ai = no
+        is_alive = yes
+    }
+    effect = {
+        hidden_effect = { oeus_title_scan_effect = { WRITE = no RESULT = oeus_title_audit_result } }
+        custom_tooltip = oeus_title_audit_decision_tooltip
+    }
+}
+
+oeus_title_repair_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_family_tree.dds" }
+    ai_check_interval = 0
+    sort_order = 98
+    is_shown = {
+        is_ai = no
+        is_alive = yes
+    }
+    effect = {
+        hidden_effect = { oeus_title_scan_effect = { WRITE = yes RESULT = oeus_title_repair_result } }
+        custom_tooltip = oeus_title_repair_decision_tooltip
+    }
+}
+
+oeus_title_enable_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_family_tree.dds" }
+    ai_check_interval = 0
+    sort_order = 97
+    is_shown = {
+        is_ai = no
+        is_alive = yes
+        NOT = { has_global_variable = oeus_watch_new_titles }
+    }
+    effect = {
+        hidden_effect = { set_global_variable = { name = oeus_watch_new_titles value = yes } }
+        custom_tooltip = oeus_title_enable_decision_tooltip
+    }
+}
+
+oeus_title_disable_decision = {
+    picture = { reference = "gfx/interface/illustrations/decisions/decision_family_tree.dds" }
+    ai_check_interval = 0
+    sort_order = 97
+    is_shown = {
+        is_ai = no
+        is_alive = yes
+        has_global_variable = oeus_watch_new_titles
+    }
+    effect = {
+        hidden_effect = { remove_global_variable = oeus_watch_new_titles }
+        custom_tooltip = oeus_title_disable_decision_tooltip
+    }
+}
