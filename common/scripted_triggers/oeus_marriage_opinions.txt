@@ -1,7 +1,20 @@
-﻿# This test is only used by the decision, where root is the human ruler.
-oeus_has_marriage_penalties = {
+﻿# A player can have fewer than two spouses left after successive divorces.
+oeus_can_clear_divorce_penalties = {
     is_ai = no
     is_alive = yes
+    OR = {
+        any_spouse = { count >= 2 }
+        any_former_spouse = { even_if_dead = yes count >= 2 }
+    }
+}
+
+# The decision, quarterly pulse and divorce hook all use the player as root.
+oeus_has_divorced_kin_penalty = {
+    this != root
+    has_opinion_modifier = { target = root modifier = divorced_close_kin }
+}
+
+oeus_has_current_marriage_penalties = {
     any_spouse = { count >= 2 }
     any_spouse = {
         OR = {
@@ -10,6 +23,22 @@ oeus_has_marriage_penalties = {
             any_close_family_member = {
                 this != root
                 has_opinion_modifier = { target = root modifier = relative_in_blasphemous_union_opinion }
+            }
+        }
+    }
+}
+
+# The decision can also repair a save with only divorce penalties remaining.
+oeus_has_marriage_penalties = {
+    is_ai = no
+    is_alive = yes
+    OR = {
+        oeus_has_current_marriage_penalties = yes
+        AND = {
+            oeus_can_clear_divorce_penalties = yes
+            any_former_spouse = {
+                even_if_dead = yes
+                any_close_or_extended_family_member = { oeus_has_divorced_kin_penalty = yes }
             }
         }
     }

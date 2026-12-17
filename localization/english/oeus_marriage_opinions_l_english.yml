@@ -1,5 +1,5 @@
 ﻿l_english:
  oeus_clear_marriage_penalties_decision: "Clear plural marriage opinion penalties"
- oeus_clear_marriage_penalties_decision_desc: "Remove the monogamy penalty held by my current spouses and all stacks of the blasphemous union penalty held by them and their close relatives toward me. The game also uses the latter penalty for some other unions, so those stacks will be removed too."
- oeus_clear_marriage_penalties_decision_tooltip: "Clear these two opinion penalties and their stacks. Other opinion modifiers, faiths and marriages are unchanged."
+ oeus_clear_marriage_penalties_decision_desc: "If I have at least two current spouses, remove their monogamy penalty toward me and the blasphemous union penalty held by them and their close relatives.\n\nIf I have at least two current spouses or at least two former spouses, remove the Divorced Close Family penalty held by my former spouses' close and extended family toward me. Deceased former spouses count too."
+ oeus_clear_marriage_penalties_decision_tooltip: "Clear all matching stacks, including those from other events. Preserve Divorced Me, other opinion modifiers, faiths and marriages."
  oeus_clear_marriage_penalties_decision_confirm: "Clear penalties"

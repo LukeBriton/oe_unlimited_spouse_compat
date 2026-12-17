@@ -17,11 +17,28 @@ oeus_marriage_opinion_update = {
     }
 }
 
-# Reuse the next-day check for saves created before this patch.
+# Vanilla adds divorced_close_kin after the divorce hook returns. Check just
+# this former spouse's family tomorrow, once the spouse lists have settled.
+on_divorce = {
+    on_actions = { oeus_schedule_divorce_check }
+}
+oeus_schedule_divorce_check = {
+    trigger = { is_ai = no exists = scope:spouse }
+    effect = { trigger_event = { on_action = oeus_recheck_divorced_kin days = 1 } }
+}
+oeus_recheck_divorced_kin = {
+    trigger = { exists = scope:spouse oeus_can_clear_divorce_penalties = yes }
+    effect = { scope:spouse = { oeus_clear_divorced_kin_penalty_effect = yes } }
+}
+
 quarterly_playable_pulse = {
-    on_actions = { oeus_recheck_marriage_opinions }
+    on_actions = { oeus_recheck_marriage_opinions oeus_recheck_divorce_opinions }
 }
 oeus_recheck_marriage_opinions = {
     trigger = { is_ai = no }
     effect = { oeus_clear_marriage_penalties_effect = yes }
+}
+oeus_recheck_divorce_opinions = {
+    trigger = { is_ai = no }
+    effect = { oeus_clear_divorce_penalties_effect = yes }
 }

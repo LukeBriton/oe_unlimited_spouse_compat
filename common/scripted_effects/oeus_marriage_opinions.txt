@@ -59,3 +59,26 @@ oeus_handle_new_marriage_effect = {
         }
     }
 }
+
+# Both vanilla divorce effects apply this opinion to the divorcee's wider family.
+oeus_clear_divorced_kin_penalty_effect = {
+    every_close_or_extended_family_member = {
+        limit = { oeus_has_divorced_kin_penalty = yes }
+        remove_opinion = {
+            target = root
+            modifier = divorced_close_kin
+            single = no
+        }
+    }
+}
+
+# Only the decision and quarterly pulse need to revisit all former spouses.
+oeus_clear_divorce_penalties_effect = {
+    if = {
+        limit = { oeus_can_clear_divorce_penalties = yes }
+        every_former_spouse = {
+            even_if_dead = yes
+            oeus_clear_divorced_kin_penalty_effect = yes
+        }
+    }
+}

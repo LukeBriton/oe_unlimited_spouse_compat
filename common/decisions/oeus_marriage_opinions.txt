@@ -3,7 +3,10 @@
     ai_check_interval = 0
     is_shown = { oeus_has_marriage_penalties = yes }
     effect = {
-        hidden_effect = { oeus_clear_marriage_penalties_effect = yes }
+        hidden_effect = {
+            oeus_clear_marriage_penalties_effect = yes
+            oeus_clear_divorce_penalties_effect = yes
+        }
         custom_tooltip = oeus_clear_marriage_penalties_decision_tooltip
     }
 }
